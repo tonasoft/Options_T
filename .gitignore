@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+frontend/app/node_modules/
+frontend/app/dist/
+backend/app/__pycache__/

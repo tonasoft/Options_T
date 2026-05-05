@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-05-06T08:10:00-04:00",
+  "symbol": "AAPL",
+  "market_state": "pre-market",
+  "recommendation": "LONG_CALL",
+  "confidence": 70,
+  "strike": 170.0,
+  "expiry": "2026-05-13",
+  "option_price_entry": { "limit": 0.75, "acceptable_max": 1.0 },
+  "underlying_entry": { "limit": 170.25, "acceptable_slippage_pct": 0.5 },
+  "position_size_pct_of_capital": 1.0,
+  "stop_loss": { "type": "underlying_price", "value": 165.12 },
+  "take_profit": { "type": "underlying_price", "value": 175.36 },
+  "time_horizon_minutes": 240,
+  "rationale": { "technical": ["price > SMA9","RSI=55.2","VWAP=169.80"], "fundamental": ["earnings: Earnings in 3 days"] },
+  "option_metrics": { "mid": 0.75, "bid": 0.7, "ask": 0.8, "iv": 0.32, "oi": 120, "delta": 0.34, "iv_rank": 45.0 },
+  "notes": "This is a sample response for UI/testing. Not financial advice."
+}

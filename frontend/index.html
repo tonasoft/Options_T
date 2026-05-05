@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Option Analyzer Prototype</title>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+      .card{border:1px solid #ddd;padding:12px;border-radius:6px;max-width:900px}
+      label{display:block;margin-top:8px}
+      input,textarea{width:100%;padding:6px}
+      button{margin-top:10px;padding:8px 12px}
+      pre{background:#f8f8f8;padding:10px}
+    </style>
+  </head>
+  <body>
+    <h2>Option Analyzer Prototype</h2>
+    <div class="card">
+      <label>Symbol<input id="symbol" value="AAPL"></label>
+      <label>Underlying Price<input id="price" value="170.25"></label>
+      <label>Prev Close<input id="prev" value="168.40"></label>
+      <label>Timestamp<input id="ts" value="2026-05-06T08:10:00-04:00"></label>
+      <label>Market State<select id="state"><option>pre-market</option><option>open</option></select></label>
+      <button id="run">Run Analysis</button>
+      <h3>Result</h3>
+      <pre id="result">(no run yet)</pre>
+    </div>
+
+    <script>
+      document.getElementById('run').addEventListener('click', async ()=>{
+        const payload = {
+          timestamp: document.getElementById('ts').value,
+          market_state: document.getElementById('state').value,
+          symbol: document.getElementById('symbol').value,
+          underlying_price: parseFloat(document.getElementById('price').value),
+          prev_close: parseFloat(document.getElementById('prev').value)
+        }
+        const res = await fetch('http://localhost:8000/analyze', {
+          method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+        })
+        const data = await res.json()
+        document.getElementById('result').textContent = JSON.stringify(data, null, 2)
+      })
+    </script>
+  </body>
+</html>

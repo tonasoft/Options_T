@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Provider Data Test</title>
+    <style>body{font-family:Arial;margin:20px}.card{border:1px solid #ddd;padding:12px;border-radius:6px;max-width:900px}button{padding:8px}</style>
+  </head>
+  <body>
+    <h2>Provider Data Test</h2>
+    <div class="card">
+      <label>Symbol<input id="symbol" value="AAPL"></label>
+      <button id="fetch">Fetch Provider Data</button>
+      <h3>Provider Snapshot</h3>
+      <pre id="out">(none)</pre>
+    </div>
+    <script>
+      document.getElementById('fetch').addEventListener('click', async ()=>{
+        const sym = document.getElementById('symbol').value
+        const res = await fetch('http://localhost:8000/provider-data?symbol='+encodeURIComponent(sym))
+        const data = await res.json()
+        document.getElementById('out').textContent = JSON.stringify(data, null, 2)
+      })
+    </script>
+  </body>
+</html>
